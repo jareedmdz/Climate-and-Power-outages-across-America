@@ -39,6 +39,8 @@ Removing incomplete observations allowed us to compare outage characteristics us
 
 We first examined the frequency of recorded major power outages across climate regions and the distribution of outage durations.
 
+<iframe src="outage-frequency.html" width = "100%" height="500" frameborder="0"></iframe>
+
 ### Number of Major Power Outages by Climate Region:
 The Northeast had the highest number of recorded major power outages (344), then South at (218), West at (205). In comparison, the West North Central region had the fewest outages (16). 
 
@@ -51,6 +53,8 @@ The distribution of outage durations is very skewed to the right. Most outages l
 ### Bivariate Analysis
 
 We next investigated the relationship between climate region and outage duration, as well as the relationship between climate region and outage cause.
+
+<iframe src="outage-duration-region.html" width = "100%" height="500" frameborder="0"></iframe>
 
 ### Outage Duration by Climate Region:
 Outage durations varied across climate regions. East North Central had the highest median duration 3,120 minutes, with an average duration of approximately 5,352 minutes. Several regions also contained extreme outliers, including one outage in East North Central lasting 108,653 minutes.
