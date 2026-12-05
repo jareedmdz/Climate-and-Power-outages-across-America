@@ -1,2 +1,2 @@
 # Climate and Power outages across America
-Repo to house our final project for DSC 80
+Analyzing U.S. power outage patterns, climate conditions, and grid resilience through statistical analysis and predictive modeling.
