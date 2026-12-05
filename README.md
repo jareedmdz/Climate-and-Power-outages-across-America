@@ -96,6 +96,13 @@ Some missing values in `OUTAGE.DURATION` could potentially be Not Missing At Ran
 
 However, we can't confirm NMAR from the observed data alone. Information like utility restoration records or outage reporting procedures, could help determine whether missing durations are related to their true values. This type of information might explain the missingness through observed variables, making a MAR assumption more reasonable.
 
+<iframe
+  src= "missingness-by-region.html"
+  width = "100%"
+  height="500"
+  frameborder="0"
+</frame>
+
 ## Hypothesis Testing
 
 ## Framing a Prediction Problem
