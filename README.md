@@ -1,6 +1,5 @@
-# When the Lights Go Out Climate and Power Outages Across America
+### Jared Mendez & Jesus Flores
 
-** Jared Mendez & Jesus Flores**
 
 *Exploring the Frequency, Duration, and Causes of Major U.S. Power Outages*
 
