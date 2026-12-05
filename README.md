@@ -1,4 +1,4 @@
-# When the Lights Go OutL Climate and Power Outages Across America
+# When the Lights Go Out Climate and Power Outages Across America
 
 ** Jared Mendez & Jesus Flores**
 
