@@ -170,6 +170,12 @@ The baseline reduced RMSE by only about 1.4% compared with the mean-only model. 
 
 ## Final Model
 
+Our final model used Ridge Regression with two engineered features. First, we created a season variable from the outage month to capture potential seasonal differences in outage duration. Secondly, we created an interaction between climate region and climate category to account for regional differences in climate-related outage patterns.
+
+We used OneHotEncoder to encode categorical features and combined feature engineering, preprocessing, and regression into a single sklearn Pipeline. We then used GridSearchCV with three-fold cross-validation to select the best regularization parameter, alpha, from 0.1, 1, 10, 100, and 1000.
+
+The final model was evaluated on the same held-out test set as the baseline, allowing us to compare their predictive performance using RMSE.
+
 ### Final Model Results:
 Using GridSearchCV, the best regularization parameter for Ridge Regression was alpha = 100. Our final model achieved a test RMSE of 6,098.08 minutes, compared to 6,078.77 minutes for the baseline model.
 
