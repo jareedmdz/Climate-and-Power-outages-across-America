@@ -96,14 +96,25 @@ Some missing values in `OUTAGE.DURATION` could potentially be Not Missing At Ran
 
 However, we can't confirm NMAR from the observed data alone. Information like utility restoration records or outage reporting procedures, could help determine whether missing durations are related to their true values. This type of information might explain the missingness through observed variables, making a MAR assumption more reasonable.
 
-<iframe
-  src= "missingness-by-region.html"
-  width = "100%"
-  height="500"
-  frameborder="0"
-</frame>
-
+<iframe src= "missingness-by-region.html" width ="100%" height="500" frameborder="0"></iframe>
+ 
 ## Hypothesis Testing
+
+**Null hypothesis:** Cold- and warm-category outages have the same duration distribution, so their labels are exchangeable with respect to duration.
+
+**Alternative hypothesis:** Cold- and warm-category outages differ in mean duration.
+
+**Test statistic:** The absolute difference in sample mean durations, in minutes. We take the absolute value to test for a difference in either direction. We use the mean because very long outages contribute to average restoration time. We compare cold and warm only and use a significance level of \(\alpha = 0.05\).
+
+We conducted a two-sided permutation test to compare the mean outage durations between cold and warm climate categories, using a significance level of 0.05.
+
+Outages in the cold climate category had a mean duration of 2,659.75 minutes, compared to 2,828.65 minutes for warm-category outages. The observed absolute difference in means was 168.91 minutes.
+
+After 10,000 permutations, the test produced a p-value of 0.7445.
+
+Since the p-value is greater than 0.05, we fail to reject the null hypothesis. There is insufficient statistical evidence that the mean duration of major power outages differs between cold and warm climate categories.
+
+We chose this test because it directly compares outage durations across two climate categories without assuming a particular distribution of outage durations.
 
 ## Framing a Prediction Problem
 **Prediction Task:** Our goal is to predict the total duration of major power outages (`OUTAGE.DURATION`) in minutes before power is restored. This is a regression problem because outage duration is a continuous numerical variable. Accurate predictions could help utility operators plan staffing and allocate resources more effectively.
