@@ -34,9 +34,40 @@ We first examined the frequency of recorded
 ## Hypothesis Testing
 
 ## Framing a Prediction Problem
+**Prediction Task:** Our goal is to predict the total duration of major power outages (`OUTAGE.DURATION`) in minutes) before power is restored. This is a regression problem because outage duration is a continuous numerical variable. Accurate predictions could help utility operators plan staffing and allocate resources more effectively.
+
+**Available Information:** Our model uses information such as geographic location and month of the outage, which are known when the outage was reported. We also use climate information, assuming it is available at the time of prediction. We exclude the final outage cause and restoration time stamps because the information may not be available beforehand.
+
+**Evaluation Metric:** We use Root Mean Squared Error (RMSE) to evaluate our model's performance. RMSE measures prediction error in minutes and has greater emphasis on bigger errors. This is appropriate because significant overestimations or underestimations of outage duration can affect resources and restoration planning.
 
 ## Baseline Model
 
 ## Final Model
 
+### Final Model Results:
+Using GridSearchCV, the best regularization parameter for Ridge Regression was alpha = 100. Our final model achieved a test RMSE of 6,098.08 minutes, compared to 6,078.77 minutes for the baseline model.
+
+The final model performed slightly worse, since its RMSE increased by 19.30 minutes. This means that adding season and climate-region interactions did not improve predictions on the test set. Even though we picked these features because seasonal weather conditions and regional climate differences could possibly affect outage durations. So the results suggest that climate information alone may not be enough for accurately predicting outage duration.
+
 ## Fairness Analysis
+### Fairness Analysis: Cold vs. Warm Climate Categories
+
+We will investigate whether our final model predicts outage durations equally well for cold and warm climate categories.
+
+Null Hypothesis: The final model's prediction errors have the same distribution for cold and warm climate categories.
+
+Alternative Hypothesis: The final model's has a higher RMSE for cold climate categories than for warm climate categories.
+
+Evaluation Metric: Root Mean Squared Error (RMSE).
+
+Test Statistic: RMSE for cold-category outages minus RMSE for warm-category outages.
+
+We will use a permutation test with a significance level of 0.05 to investigate whether the model performs worse for cold-category outages.
+
+### Fairness Analysis Results
+
+Our final model had an RMSE of 3.565.66 minutes for cold0category outages and 7,042.99 minutes for warm-category outages. The observed differenced (cold minus warm) was -3477.32 minutes. 
+
+Our permutation test produced a p-value of 0.9915. Since this is greater than our significance level of 0.05, we fail to reject the null hypothesis. There is insufficient evidence that our model performs worse for cold category outages than warm category outages. 
+
+But, the higher RMSE for warm-category outages suggest that prediction accuracy may be different across climate categories. Our one-sided test does not establish whether the model performs significantly worse for warm category outages. 
