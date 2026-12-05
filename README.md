@@ -21,9 +21,19 @@ We first removed a row containing measurement units rather than actual outage in
 
 Next, we converted the year and outage duration columns into numerical values, removed observations with missing values in the selected columns, and excluded any negative outage durations. Then reset the DataFrame index.
 
-After cleaning, our data set contained 1,461 observations and 5 columns, which means 63 observations were excluded from the case analysis.
+After cleaning, our data set contained 1,471 observations and 5 columns, which means 63 observations were excluded from the case analysis.
 
 Removing incomplete observations allowed us to compare outage characteristics using consistent information. But, excluding these observations could create bias if any of the missing values are associated with certain climate regions or outage characteristics.
+
+**First Five Rows of the Cleaned Dataset**
+
+|   YEAR | CLIMATE.REGION     | CLIMATE.CATEGORY   |   OUTAGE.DURATION | CAUSE.CATEGORY     |
+|-------:|:-------------------|:-------------------|------------------:|:-------------------|
+|   2011 | East North Central | normal             |              3060 | severe weather     |
+|   2014 | East North Central | normal             |                 1 | intentional attack |
+|   2010 | East North Central | cold               |              3000 | severe weather     |
+|   2012 | East North Central | normal             |              2550 | severe weather     |
+|   2015 | East North Central | warm               |              1740 | severe weather     |
 
 ### Univariate Analysis
 
@@ -100,9 +110,9 @@ However, we can't confirm NMAR from the observed data alone. Information like ut
  
 ## Hypothesis Testing
 
-**Null hypothesis:** Cold- and warm-category outages have the same duration distribution, so their labels are exchangeable with respect to duration.
+**Null hypothesis:** Cold and warm-category outages have the same duration distribution, so their labels are exchangeable with respect to duration.
 
-**Alternative hypothesis:** Cold- and warm-category outages differ in mean duration.
+**Alternative hypothesis:** Cold and warm-category outages differ in mean duration.
 
 **Test statistic:** The absolute difference in sample mean durations, in minutes. We take the absolute value to test for a difference in either direction. We use the mean because very long outages contribute to average restoration time. We compare cold and warm only and use a significance level of \(\alpha = 0.05\).
 
@@ -159,7 +169,7 @@ We will use a permutation test with a significance level of 0.05 to investigate 
 
 ### Fairness Analysis Results
 
-Our final model had an RMSE of 3.565.66 minutes for cold0category outages and 7,042.99 minutes for warm-category outages. The observed differenced (cold minus warm) was -3477.32 minutes. 
+Our final model had an RMSE of 3.565.66 minutes for cold-category outages and 7,042.99 minutes for warm-category outages. The observed differenced (cold minus warm) was -3477.32 minutes. 
 
 Our permutation test produced a p-value of 0.9915. Since this is greater than our significance level of 0.05, we fail to reject the null hypothesis. There is insufficient evidence that our model performs worse for cold category outages than warm category outages. 
 
