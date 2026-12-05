@@ -17,7 +17,7 @@
 
 Before analyzing the dataset, we cleaned the data to focus on information relevant to our research question. The original data set contained 1,534 recorded major power outages across the continental United States.
 
-We first removed a row containing measurement units rather than actual outage information. We then selected five relevant columns: YEAR, CLIMATE.REGION, CLIMATE.CATEGORY, OUTAGE.DURATIOON, and CAUSE.CATEGORY.
+We first removed a row containing measurement units rather than actual outage information. We then selected five relevant columns: YEAR, CLIMATE.REGION, CLIMATE.CATEGORY, OUTAGE.DURATION, and CAUSE.CATEGORY.
 
 Next, we converted the year and outage duration columns into numerical values, removed observations with missing values in the selected columns, and excluded any negative outage durations. Then reset the DataFrame index.
 
