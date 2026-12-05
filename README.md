@@ -1,7 +1,7 @@
-### Jared Mendez & Jesus Flores
+<p align = "center"><strong>Jared Mendez & Jesus Flores</strong>
+<p align = "center"><em>*Exploring the Frequency, Duration, and Causes of Major U.S. Power Outages*
+</em>
 
-
-*Exploring the Frequency, Duration, and Causes of Major U.S. Power Outages*
 
 ## Introduction 
 
