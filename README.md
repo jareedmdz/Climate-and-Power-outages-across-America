@@ -64,6 +64,37 @@ We also compared outage causes across cold, normal, and warm climate categories.
 These findings emphasize how outage frequency, duration, and causes vary across climate regions and climate categories.
 
 ## Assessment of Missingness
+### Missingnesss Dependency
+
+We investigated the missingnesss of `OUTAGE.DURATION`, which has 58 missing values. We will compare its missingness against other variables using permutation tests to check whether the missingess appears to depend on observed information.
+
+### Missingness vs. Climate Region
+We will first investigate whether missing outage durations are associated with `CLIMATE.REGION`. We will calculate the percentage of missing outage durations for each region and visualize the differences using a bar chart. Then finally conduct a permutation test.
+
+Null Hypothesis: The missingess of `OUTAGE.DURATION` is independent of `CLIMATE.REGION`.
+
+Alternative Hypothesos: The missingness of `OUTAGE.DURATION` depends on `CLIMATE.REGION`.
+
+Test Statistic: Total Variation Distance (TVD)  between the climate-region distributions for outages with missing and nonmissing durations.
+
+The observed TVD was 0.2535, with a permutation test p-value of 0.0056. Since the p-value is less than 0.05, we reject the null hypothesis. This shows evidence that missing outage durations are associated with climate region, suggesting that the missingess is not MCAR with respect to this variable.
+
+### Missingness vs. Year
+We will also investigate whether the missingness of `OUTAGE.DURATION`depends on Year using a permutation test.
+
+Null Hypothesis: The missingness of `OUTAGE.DURATION` is independent of YEAR.
+
+Alternative Hypothesis: The missingness of `OUTAGE.DURATION` depends on YEAR.
+
+Test Statistic: The absolute difference in mean year between outages with missing and nonmissing durations.
+
+The observed difference in mean year was 0.2494, with a permutation test p-value of 0.6286. Since the p-value is greater than 0.05, we fail to reject the null hypothesis. There is insufficent evidence that outage-duration missingess depends on the year of the outage, based on this test.
+
+### NMAR Analysis
+
+Some missing values in `OUTAGE.DURATION` could potentially be Not Missing At Random (NMAR). For example, unusually long outcomes can be more difficult to document accurately, making their durations more likely to not be reported. In this situation, the probability of missingness would depend on the actual unobserved outage duration.
+
+However, we can't confirm NMAR from the observed data alone. Information like utility restoration records or outage reporting procedures, could help determine whether missing durations are related to their true values. This type of information might explain the missingness through observed variables, making a MAR assumption more reasonable.
 
 ## Hypothesis Testing
 
