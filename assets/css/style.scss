@@ -1,0 +1,23 @@
+---
+---
+
+@import " jekyll_theme-merlot";
+
+/* Widen the main website layout */
+.wrapper{
+  width: 95%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Let the main report use the available width */
+section {
+  width: auto;
+  max-width: 100%;
+}
+
+/* Keep plots and tables within the page */
+iframe, table {
+  max-width: 100%;
+}
