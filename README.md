@@ -125,6 +125,16 @@ We chose this test because it directly compares outage durations across two clim
 
 ## Baseline Model
 
+We developed a baseline model using Ordinary Least Squares Linear Regression to predict outage duration. The model uses two categorical features: `CLIMATE.REGION` and `CLIMATE.CATEGORY`. Both variables are nominal, meaning they represent categories without a numerical ordering. 
+
+We applied OneHotEncoder to convert these categorical features into numerical representations and combined preprocessing and regression into a single sklearn Pipeline.
+
+To evaluate the model's ability to generalize to unseen data, we used an 80% training and 20% testing split, stratified by climate category. We evaluated its performance using RMSE.
+
+**Baseline Model Results:** The baseline got a test RMSE of 6,078.77 minutes (101.31 hours), compared with 6,165.10 minutes for a model that always predicts the training mean predicting the training mean. 
+
+The baseline reduced RMSE by only about 1.4% compared with the mean-only model. Although it performed slightly better, the prediction errors are still large, suggesting that climate region and climate category alone are insufficient for accurately predicting outage durations.
+
 ## Final Model
 
 ### Final Model Results:
