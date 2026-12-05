@@ -67,6 +67,21 @@ These differences show that the distribution of outages causes varies geographic
 
 To further investigate regional differences, we grouped outages by climate region and calculated the number of recorded outages, average outage duration, and median outage duration.
 
+** Outage Frequency and Duration by Climate Region** 
+
+| CLIMATE.REGION     |   Number_of_Outages |   Average_Duration |   Median_Duration |
+|:-------------------|--------------------:|-------------------:|------------------:|
+| Central            |                 191 |            2701.13 |            1199   |
+| East North Central |                 137 |            5352.04 |            3120   |
+| Northeast          |                 344 |            2991.66 |             868   |
+| Northwest          |                 122 |            1284.5  |             246.5 |
+| South              |                 218 |            2846.1  |             962   |
+| Southeast          |                 150 |            2217.69 |            1061   |
+| Southwest          |                  88 |            1566.14 |              73   |
+| West               |                 205 |            1628.33 |             274   |
+| West North Central |                  16 |             696.56 |              59.5 |
+
+
 The Northeast had the highest number of outages (344), while East North Central had the longest average duration 5,352.04 minutes. and median duration (3,120 minutes). West North Central had the fewest recorded outages (16) and the shortest median duration (59.5 minutes). The large differences between some regional averages and medians suggest that unusually long outages influence averages. 
 
 We also compared outage causes across cold, normal, and warm climate categories. Severe weather was the most frequently recorded cause of outages across all three categories, with 237 outages during cold conditions, 351 during normal conditions, and 152 during warm conditions. Intentional attacks were the second most common cause in each category. 
