@@ -27,14 +27,48 @@ Removing incomplete observations allowed us to compare outage characteristics us
 
 ### Univariate Analysis
 
-We first examined the frequency of recorded 
+We first examined the frequency of recorded major power outages across climate regions and the distribution of outage durations.
+
+### Number of Major Power Outages by Climate Region:
+The Northeast had the highest number of recorded major power outages (344), then South at (218), West at (205). In comparison, the West North Central region had the fewest outages (16). 
+
+These results show that the number of recorded major outages differs considerably across climate regions. However, these counts are not adjusted for population size, reporting differences, or the number of customers. 
+
+### Distribution of Major Power Outage Durations:
+
+The distribution of outage durations is very skewed to the right. Most outages lasted roughly short periods, while a small amount lasted significantly longer. Some outages exceeded 1,000 hours, showing that there we're some extreme outage durations.
+
+### Bivariate Analysis
+
+We next investigated the relationship between climate region and outage duration, as well as the relationship between climate region and outage cause.
+
+### Outage Duration by Climate Region:
+Outage durations varied across climate regions. East North Central had the highest median duration 3,120 minutes, with an average duration of approximately 5,352 minutes. Several regions also contained extreme outliers, including one outage in East North Central lasting 108,653 minutes.
+
+These results suggest that both typical outage durations and extreme events vary across regions.
+
+### Causes of Major Power Outages by Climate Region
+
+Severe weather is the most common cause of power outages in several regions, including Northeast, South, and Central regions. Although, intentional attacks were more common in regions such as the Northwest and Southwest. 
+
+These differences show that the distribution of outages causes varies geographically.
+
+## Interesting Aggregates
+
+To further investigate regional differences, we grouped outages by climate region and calculated the number of recorded outages, average outage duration, and median outage duration.
+
+The Northeast had the highest number of outages (344), while East North Central had the longest average duration 5,352.04 minutes. and median duration (3,120 minutes). West North Central had the fewest recorded outages (16) and the shortest median duration (59.5 minutes). The large differences between some regional averages and medians suggest that unusually long outages influence averages. 
+
+We also compared outage causes across cold, normal, and warm climate categories. Severe weather was the most frequently recorded cause of outages across all three categories, with 237 outages during cold conditions, 351 during normal conditions, and 152 during warm conditions. Intentional attacks were the second most common cause in each category. 
+
+These findings emphasize how outage frequency, duration, and causes vary across climate regions and climate categories.
 
 ## Assessment of Missingness
 
 ## Hypothesis Testing
 
 ## Framing a Prediction Problem
-**Prediction Task:** Our goal is to predict the total duration of major power outages (`OUTAGE.DURATION`) in minutes) before power is restored. This is a regression problem because outage duration is a continuous numerical variable. Accurate predictions could help utility operators plan staffing and allocate resources more effectively.
+**Prediction Task:** Our goal is to predict the total duration of major power outages (`OUTAGE.DURATION`) in minutes before power is restored. This is a regression problem because outage duration is a continuous numerical variable. Accurate predictions could help utility operators plan staffing and allocate resources more effectively.
 
 **Available Information:** Our model uses information such as geographic location and month of the outage, which are known when the outage was reported. We also use climate information, assuming it is available at the time of prediction. We exclude the final outage cause and restoration time stamps because the information may not be available beforehand.
 
