@@ -86,6 +86,14 @@ The Northeast had the highest number of outages (344), while East North Central 
 
 We also compared outage causes across cold, normal, and warm climate categories. Severe weather was the most frequently recorded cause of outages across all three categories, with 237 outages during cold conditions, 351 during normal conditions, and 152 during warm conditions. Intentional attacks were the second most common cause in each category. 
 
+**Outage Causes across Climate Categories**
+
+| CLIMATE.CATEGORY   |   equipment failure |   fuel supply emergency |   intentional attack |   islanding |   public appeal |   severe weather |   system operability disruption |
+|:-------------------|--------------------:|------------------------:|---------------------:|------------:|----------------:|-----------------:|--------------------------------:|
+| cold               |                  17 |                      18 |                  117 |          15 |              22 |              237 |                              36 |
+| normal             |                  28 |                      17 |                  225 |          17 |              34 |              351 |                              56 |
+| warm               |                  10 |                       3 |                   61 |          12 |              13 |              152 |                              30 |
+
 These findings emphasize how outage frequency, duration, and causes vary across climate regions and climate categories.
 
 ## Assessment of Missingness
