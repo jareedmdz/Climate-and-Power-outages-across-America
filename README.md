@@ -13,6 +13,21 @@
 <p>We will focus on variables such as climate region, climate category, outage duration, outage cause, and year.</p>
 
 ## Data Cleaning and Exploratory Data Analysis
+### Data Cleaning
+
+Before analyzing the dataset, we cleaned the data to focus on information relevant to our research question. The original data set contained 1,534 recorded major power outages across the continental United States.
+
+We first removed a row containing measurement units rather than actual outage information. We then selected five relevant columns: YEAR, CLIMATE.REGION, CLIMATE.CATEGORY, OUTAGE.DURATIOON, and CAUSE.CATEGORY.
+
+Next, we converted the year and outage duration columns into numerical values, removed observations with missing values in the selected columns, and excluded any negative outage durations. Then reset the DataFrame index.
+
+After cleaning, our data set contained 1,461 observations and 5 columns, which means 63 observations were excluded from the case analysis.
+
+Removing incomplete observations allowed us to compare outage characteristics using consistent information. But, excluding these observations could create bias if any of the missing values are associated with certain climate regions or outage characteristics.
+
+### Univariate Analysis
+
+We first examined the frequency of recorded 
 
 ## Assessment of Missingness
 
